@@ -1,0 +1,38 @@
+{
+ "efficientnet_b0": {
+  "nama": "EfficientNet-B0",
+  "keluarga": "CNN ringan",
+  "macro_f1": [
+   0.9279,
+   0.0295
+  ],
+  "akurasi": [
+   0.9288,
+   0.0283
+  ]
+ },
+ "convnext_tiny": {
+  "nama": "ConvNeXt-Tiny",
+  "keluarga": "CNN modern",
+  "macro_f1": [
+   0.9459,
+   0.0026
+  ],
+  "akurasi": [
+   0.9475,
+   0.0027
+  ]
+ },
+ "swin_t": {
+  "nama": "Swin-Tiny",
+  "keluarga": "Vision Transformer",
+  "macro_f1": [
+   0.9401,
+   0.0074
+  ],
+  "akurasi": [
+   0.942,
+   0.0079
+  ]
+ }
+}
