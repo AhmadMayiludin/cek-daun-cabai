@@ -36,7 +36,7 @@ git push -u origin main
 2. Klik **Create app** → **Deploy a public app from GitHub**.
 3. Isi: Repository = `USERNAME/cek-daun-cabai`, Branch = `main`, Main file path = `app.py`.
 4. App URL: tulis nama yang diinginkan, misalnya `cek-daun-cabai` → jadi `cek-daun-cabai.streamlit.app`.
-5. **Advanced settings** → Python version **3.12** → Save.
+5. (Opsional) **Advanced settings** → Python version bebas (3.12–3.14).
 6. Klik **Deploy**. Pemasangan pertama ±5–10 menit (memasang PyTorch).
 
 ## Catatan
