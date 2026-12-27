@@ -148,4 +148,4 @@ with st.expander('Tentang model'):
     st.write('Aplikasi ini membandingkan dua model CNN (EfficientNet-B0 dan ConvNeXt-Tiny) dengan satu Vision Transformer (Swin-Tiny).')
     st.table({'Model': [v['nama'] for v in INFO.values()], 'Jenis': [v['keluarga'] for v in INFO.values()],
               'Macro-F1 data uji': [angka(100 * v['macro_f1'][0]) for v in INFO.values()]})
-    st.caption('Macro-F1 adalah rata-rata tiga kali pelatihan. Data uji dipisahkan dari data latih, termasuk foto yang mirip.')
+    st.caption('Macro-F1 diukur pada 1.137 foto uji dari satu kali pelatihan di Google Colab. Data uji dipisahkan dari data latih, termasuk foto yang mirip.')
