@@ -37,8 +37,9 @@ def buat_model(nama):
     return m
 
 
-@st.cache_resource(show_spinner='Memuat model...')
-def muat(nama):
+@st.cache_resource(show_spinner='Memuat model...', max_entries=3)
+def muat(nama, versi):
+    """versi = waktu ubah berkas bobot, supaya model dimuat ulang kalau bobotnya diganti."""
     m = buat_model(nama)
     sd = torch.load(DIR / 'models' / f'{nama}.pt', map_location='cpu')
     m.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in sd.items()})
@@ -61,7 +62,7 @@ def tebak(x):
     """Jalankan ketiga model pada satu foto -> {nama: (peluang, ms)}."""
     hasil = {}
     for nama in INFO:
-        model = muat(nama)
+        model = muat(nama, (DIR / 'models' / f'{nama}.pt').stat().st_mtime_ns)
         with torch.no_grad():
             t = time.perf_counter(); p = torch.softmax(model(x), 1)[0].numpy(); ms = (time.perf_counter() - t) * 1000
         hasil[nama] = (p, ms)
